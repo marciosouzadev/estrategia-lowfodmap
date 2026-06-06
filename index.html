@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal completo e didático sobre a estratégia Low FODMAP para pacientes. Melhore sua qualidade de vida com base em evidências científicas.">
+    <title>Jornada Low FODMAP | Guia do Paciente</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo">🍃 Low FODMAP <span>Portal</span></div>
+            <button id="theme-toggle" aria-label="Alternar modo escuro">🌙</button>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar" id="myBar"></div>
+        </div>
+    </nav>
+
+    <!-- PRIMEIRA TELA (HERO) -->
+    <header class="hero text-center fade-in">
+        <!-- Elementos decorativos futuristas (Glow/Blobs) -->
+        <div class="hero-bg-glow"></div>
+        <div class="hero-bg-glow-2"></div>
+        
+        <div class="container">
+            <h1>Olá! Se você está aqui, provavelmente seu médico ou nutricionista recomendou a estratégia Low FODMAP.</h1>
+            <p class="subtitle mt-1">Descubra como essa estratégia alimentar pode ajudar a reduzir sintomas digestivos e melhorar sua qualidade de vida.</p>
+            <a href="#condicoes" class="btn btn-primary mt-2">Começar Jornada</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- CONDIÇÕES -->
+        <section id="condicoes" class="section fade-in">
+            <h2 class="text-center">Qual destas condições você possui?</h2>
+            <p class="text-center text-muted mb-2">Selecione para entender como a dieta pode te ajudar.</p>
+            <div class="grid cards-grid" id="conditions-grid">
+                <!-- Injetado via JS -->
+            </div>
+        </section>
+
+        <!-- O QUE SÃO FODMAPS -->
+        <section class="section fade-in" id="o-que-sao">
+            <h2 class="text-center">O que são FODMAPs?</h2>
+            <p class="text-center text-muted mb-2">Eles são um grupo de carboidratos de difícil digestão. Veja o que a sigla significa:</p>
+            <div class="grid fodmap-grid">
+                <div class="card text-center card-hover"><div class="emoji-large">🦠</div><h3>F</h3><p><strong>Fermentable</strong> (Fermentáveis)</p></div>
+                <div class="card text-center card-hover"><div class="emoji-large">🌾</div><h3>O</h3><p><strong>Oligosaccharides</strong> (Frutanos e GOS)</p></div>
+                <div class="card text-center card-hover"><div class="emoji-large">🥛</div><h3>D</h3><p><strong>Disaccharides</strong> (Lactose)</p></div>
+                <div class="card text-center card-hover"><div class="emoji-large">🍎</div><h3>M</h3><p><strong>Monosaccharides</strong> (Frutose)</p></div>
+                <div class="card text-center card-hover"><div class="emoji-large">🔗</div><h3>A</h3><p><strong>And</strong> (E)</p></div>
+                <div class="card text-center card-hover"><div class="emoji-large">🍬</div><h3>P</h3><p><strong>Polyols</strong> (Sorbitol, Manitol)</p></div>
+            </div>
+        </section>
+
+        <!-- COMO AGEM NO ORGANISMO -->
+        <section class="section fade-in">
+            <h2 class="text-center">Como os FODMAPs agem no organismo?</h2>
+            <div class="timeline mt-2">
+                <div class="timeline-step"><span>1</span> <div><strong>Digestão:</strong> O alimento é ingerido, mas não é quebrado corretamente.</div></div>
+                <div class="timeline-step"><span>2</span> <div><strong>Má absorção:</strong> Os FODMAPs chegam intactos ao intestino.</div></div>
+                <div class="timeline-step"><span>3</span> <div><strong>Atração de água:</strong> Eles puxam água para o intestino (podendo causar diarreia).</div></div>
+                <div class="timeline-step"><span>4</span> <div><strong>Fermentação:</strong> As bactérias intestinais se alimentam deles rapidamente.</div></div>
+                <div class="timeline-step"><span>5</span> <div><strong>Formação de gases:</strong> Esse banquete bacteriano libera muito gás.</div></div>
+                <div class="timeline-step"><span>6</span> <div><strong>Distensão:</strong> O intestino incha como um balão.</div></div>
+                <div class="timeline-step"><span>7</span> <div><strong>Sintomas:</strong> Dor, desconforto, inchaço e alterações no banheiro.</div></div>
+            </div>
+        </section>
+
+        <!-- ONDE ESTÃO PRESENTES -->
+        <section class="section fade-in">
+            <h2 class="text-center">Onde os FODMAPs estão presentes?</h2>
+            <div class="grid tags-grid mt-2 text-center">
+                <span class="tag">🍎 Frutas</span>
+                <span class="tag">🥦 Vegetais</span>
+                <span class="tag">🫘 Leguminosas</span>
+                <span class="tag">🧀 Laticínios</span>
+                <span class="tag">🌾 Grãos</span>
+                <span class="tag">🥜 Oleaginosas</span>
+                <span class="tag">🥫 Industrializados</span>
+                <span class="tag">🍬 Adoçantes</span>
+            </div>
+        </section>
+
+        <!-- TABELAS INTERATIVAS E BUSCA -->
+        <section class="section fade-in">
+            <h2 class="text-center mb-2">Guia de Alimentos</h2>
+            <div class="search-box card">
+                <h3>🔍 O que você quer comer hoje?</h3>
+                <input type="text" id="food-search" placeholder="Ex: Banana, Maçã, Cebola..." aria-label="Buscar alimento">
+                <div id="search-result" class="mt-1 search-result"></div>
+            </div>
+
+            <!-- GUIA DETALHADO (NOVO FORMATO) -->
+            <div class="mt-2 text-center mb-1">
+                <p class="text-small text-muted">Base de dados atualizada. Variações de porção, preparo e maturação da fruta podem mudar a classificação.</p>
+                <p class="text-small bold text-primary mt-1">Colaboração Clínica: Dr. Frederico - Médico Nutrólogo</p>
+            </div>
+
+            <div class="faq-container mt-1">
+                
+                <!-- BAIXOS -->
+                <div class="faq-item" style="border-left: 4px solid var(--primary-light);">
+                    <button class="faq-header text-green">🟢 Alimentos BAIXOS em FODMAP (Liberados) <span>+</span></button>
+                    <div class="faq-content">
+                        <p class="mb-1 text-small bold">Porções típicas seguras para a Fase 1 (Eliminação).</p>
+                        <ul class="clean-list text-small">
+                            <li><strong>Frutas:</strong> Banana verde (nanica/prata, mais firme), morango, mirtilo (blueberry), uvas, kiwi, abacaxi, laranja, tangerina/mexerica, limão, lima, melão cantalupo, melão honeydew, maracujá, mamão papaia, framboesa, carambola, pitaya (dragon fruit), toranja (grapefruit).</li>
+                            <li><strong>Hortaliças, ervas e temperos:</strong> Alface, rúcula, espinafre, agrião, couve (couve-manteiga/kale), pepino, tomate, tomate-cereja, berinjela, abobrinha, pimentão vermelho/verde, cenoura, vagem, quiabo, chuchu, nabo, rabanete, endívia, cebolinha parte verde, alho-poró parte verde, gengibre, cúrcuma (açafrão), pimentas, azeitonas, alga nori, batata inglesa.</li>
+                            <li><strong>Grãos, cereais e amidos:</strong> Arroz (branco, integral, basmati, jasmim), quinoa, trigo-sarraceno (buckwheat), milhete (millet), polenta/fubá de milho, tortilha 100% milho, pipoca (simples), macarrão de arroz, tapioca (goma), polvilho doce/azedo, aveia cozida em porção pequena (≈½ xícara).</li>
+                            <li><strong>Laticínios e alternativas:</strong> Leite sem lactose, iogurte sem lactose, queijos maturados (parmesão, cheddar, suíço/emmental, brie, camembert), Feta (porção pequena), manteiga, bebida de amêndoas sem açúcar.</li>
+                            <li><strong>Proteínas:</strong> Carnes in natura (bovina, suína, frango, peru), peixes e frutos do mar (salmão, tilápia, sardinha, camarão, mexilhões), ovos, tofu firme, tempeh. (Obs: proteínas animais puras não contêm FODMAPs, os problemas surgem em temperos como alho/cebola).</li>
+                            <li><strong>Oleaginosas e sementes:</strong> Amendoim, nozes, pecã, macadâmia, castanha-do-Pará, pinoli, sementes de abóbora, girassol, gergelim, chia, linhaça, tahine (porção pequena).</li>
+                            <li><strong>Doces, bebidas e condimentos:</strong> Açúcar (sacarose), glicose/dextrose, xarope de bordo (maple), Stevia, eritritol, chocolate amargo (≈70% cacau), café preto, chás (verde, preto, hortelã, gengibre, rooibos), água com gás, shoyu (pouco), óleo aromatizado com alho/cebola (sem pedaços).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- MODERADOS -->
+                <div class="faq-item" style="border-left: 4px solid var(--accent);">
+                    <button class="faq-header" style="color: var(--accent-hover);">🟡 Alimentos com MODERADO teor <span>+</span></button>
+                    <div class="faq-content">
+                        <p class="mb-1 text-small bold">Atenção ao "empilhamento" (somar vários alimentos no mesmo dia). Úteis para testes de reintrodução.</p>
+                        <ul class="clean-list text-small" style="--primary-light: var(--accent-hover);">
+                            <li><strong>Frutas (Exemplos úteis):</strong> Abacate (≈¼ unidade), Banana madura (mais doce que a verde), Romã (sementes, porção pequena), Coco polpa fresca/ralado (½ xícara), Leite de coco (≈¼ xícara), Suco de laranja (≈150 ml).</li>
+                            <li><strong>Hortaliças e leguminosas:</strong> Batata-doce (≈¾ xícara), Brócolis (apenas flores), Aipo/salsão (1 talo médio), Beterraba (½ xícara), Milho-doce (½ espiga ou ½ xícara enlatado escorrido), Ervilha fresca (porção pequena), Abóbora butternut e kabocha (½ xícara).</li>
+                            <li><strong>Cereais, pães e oleaginosas:</strong> Aveia (em porções maiores que ½ xícara), Pão de espelta de fermentação natural (1 fatia), Amêndoas (≈10–12 unidades), Avelãs (≈10 unidades).</li>
+                            <li><strong>Fermentados e laticínios:</strong> Missô (1 colher de sopa), Ricota (pequena porção).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- ALTOS -->
+                <div class="faq-item" style="border-left: 4px solid var(--danger);">
+                    <button class="faq-header text-red">🔴 Alimentos ALTOS em FODMAP (Evitar) <span>+</span></button>
+                    <div class="faq-content">
+                        <p class="mb-1 text-small bold">Porções típicas que disparam sintomas e devem ser evitadas na Fase 1.</p>
+                        <ul class="clean-list text-small" style="--primary-light: var(--danger);">
+                            <li><strong>Frutas:</strong> Maçã, pêra, manga, melancia, pêssego, nectarina, ameixa (plum), cereja, caqui, figo, damasco (fresco e seco), lichia.</li>
+                            <li><strong>Hortaliças e fungos:</strong> Cebola (todas as variedades), alho, alho-poró parte branca, cebolinha parte branca, couve-flor, aspargos, alcachofra, cogumelos (champignon, portobello, shiitake seco), ervilha-torta (snow peas), beterraba (em grandes porções), couve-de-bruxelas.</li>
+                            <li><strong>Cereais (Trigo/Cevada/Centeio):</strong> Pão/massa/biscoitos/bolos de trigo (inclusive integral), centeio, cevada (grãos/malte), bulgur, sêmola, farelo de trigo.</li>
+                            <li><strong>Leguminosas e derivados:</strong> Feijão-preto, carioca/pinto, branco, vermelho (kidney), ervilha-seca (split peas), grão-de-bico e lentilha (porções grandes), soja em grão, leite de soja feito do grão inteiro.</li>
+                            <li><strong>Laticínios com lactose:</strong> Leite de vaca, iogurte tradicional, sorvete comum, leite condensado, doce de leite, queijos frescos e ricos em lactose (cottage, grandes porções de ricota).</li>
+                            <li><strong>Adoçantes concentrados:</strong> Mel, xarope de agave, xarope de milho rico em frutose (HFCS), polióis (sorbitol, manitol, maltitol, xilitol, isomalte).</li>
+                            <li><strong>Fibras industrializadas:</strong> Inulina/fibra de chicória (muito comum em "barras de proteína", iogurtes "com fibra" e pães "alto teor de fibras").</li>
+                            <li><strong>Bebidas e temperos prontos:</strong> Sucos de maçã e pêra, refrigerantes diet/zero (com polióis), sopas, molhos prontos e embutidos contendo alho, cebola ou inulina.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- AS 3 FASES DA DIETA -->
+        <section class="section fade-in">
+            <h2 class="text-center mb-2">As 3 fases da dieta Low FODMAP</h2>
+            <div class="grid phases-grid">
+                <div class="card text-center phase-card">
+                    <div class="phase-badge">Fase 1</div>
+                    <h3>Restrição</h3>
+                    <p class="text-small mt-1"><strong>Duração:</strong> 2 a 6 semanas.</p>
+                    <p class="text-small"><strong>Objetivo:</strong> Acalmar o intestino e identificar se os FODMAPs são os culpados pelos sintomas.</p>
+                </div>
+                <div class="card text-center phase-card">
+                    <div class="phase-badge">Fase 2</div>
+                    <h3>Reintrodução</h3>
+                    <p class="text-small mt-1"><strong>Como funciona:</strong> Testes estruturados de cada grupo.</p>
+                    <p class="text-small"><strong>Objetivo:</strong> Descobrir quais FODMAPs específicos causam sintomas e em qual quantidade.</p>
+                </div>
+                <div class="card text-center phase-card">
+                    <div class="phase-badge">Fase 3</div>
+                    <h3>Personalização</h3>
+                    <p class="text-small mt-1"><strong>Longo prazo:</strong> Dieta variada.</p>
+                    <p class="text-small"><strong>Objetivo:</strong> Reintroduzir tudo o que você tolera, mantendo apenas a restrição do que te faz mal.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUIZ -->
+        <section class="section fade-in">
+            <div class="card quiz-card text-center">
+                <h2>Será que você conhece a dieta Low FODMAP?</h2>
+                <p class="text-muted">Responda ao Quiz (10 perguntas)</p>
+                <div id="quiz-area" class="mt-2">
+                    <h3 id="q-text" class="mb-2"></h3>
+                    <div id="q-options" class="grid mb-1"></div>
+                    <p id="q-feedback" class="bold"></p>
+                    <button id="q-next" class="btn btn-primary mt-1 hidden">Próxima</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- GUIAS PRÁTICOS E RECEITAS -->
+        <section class="section fade-in">
+            <h2 class="text-center mb-2">Guias e Receitas</h2>
+            <div class="grid grid-4">
+                <div class="card text-center card-hover">
+                    <div class="emoji-large">🍳</div>
+                    <h3>Área de Receitas</h3>
+                    <p class="text-small text-muted mt-1">Café, almoço, jantar, lanches e sobremesas adaptadas.</p>
+                </div>
+                <div class="card text-center card-hover">
+                    <div class="emoji-large">🛒</div>
+                    <h3>Lista de Compras</h3>
+                    <p class="text-small text-muted mt-1">O que levar para casa para facilitar a Fase 1.</p>
+                </div>
+                <div class="card text-center card-hover">
+                    <div class="emoji-large">🍽️</div>
+                    <h3>Guia para Restaurantes</h3>
+                    <p class="text-small text-muted mt-1">Como pedir comida fora de casa sem medo.</p>
+                </div>
+                <div class="card text-center card-hover">
+                    <div class="emoji-large">🥫</div>
+                    <h3>Guia de Supermercado</h3>
+                    <p class="text-small text-muted mt-1">Aprenda a ler rótulos e evitar vilões ocultos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INFORMAÇÕES CLÍNICAS E DICAS -->
+        <section class="section fade-in">
+            <h2 class="text-center mb-1">Visão Clínica e Prática</h2>
+            <p class="text-center text-small bold text-primary mb-2">Colaboração Clínica: Dr. Frederico - Médico Nutrólogo</p>
+            <div class="grid grid-2">
+                <!-- Dicas de compras -->
+                <div class="card card-hover">
+                    <h3 class="text-green mb-1">🛒 Dicas de compras e leitura de rótulos</h3>
+                    <p class="text-small mb-1">Aprenda a identificar termos como inulina, xarope de milho com alto teor de frutose, sorbitol e manitol. Produtos “sem lactose” podem ser aliados úteis na fase de eliminação.</p>
+                    <p class="text-small mb-1">Evite rótulos com listas extensas de aditivos e açúcares ocultos, especialmente polióis. Prefira alimentos in natura e minimamente processados para maior previsibilidade.</p>
+                    <p class="text-small">Tenha uma lista de substitutos, como alho-infundido em óleo para sabor sem frutanos. Planejamento de compras evita improvisos que disparam sintomas. Por isso é importante fazer acompanhamento com um nutrólogo e nutricionista que entenda de FODMAPs.</p>
+                </div>
+
+                <!-- Erros comuns -->
+                <div class="card card-hover">
+                    <h3 class="text-green mb-1">⚠️ Erros comuns e como evitar recaídas</h3>
+                    <p class="text-small mb-1">Um erro frequente é prolongar demais a fase de eliminação, empobrecendo a dieta e a microbiota. Outro é testar vários FODMAPs ao mesmo tempo, confundindo a leitura dos sintomas. Não preencher o recordatório alimentar também dificulta decisões objetivas.</p>
+                    <p class="text-small">Atenção ao “acúmulo” de FODMAPs no mesmo dia, que pode ultrapassar seu limiar sem perceber. Comer rápido, dormir pouco e alto estresse também modulam o intestino e sabotam resultados. Revisões periódicas com seu profissional mantêm a estratégia moderna e flexível.</p>
+                </div>
+
+                <!-- Segurança e riscos -->
+                <div class="card card-hover">
+                    <h3 class="text-green mb-1">🛡️ Segurança, riscos e quem não deve fazer sozinho</h3>
+                    <p class="text-small">A Low FODMAP é uma intervenção clínica e não deve ser seguida indefinidamente na fase mais restrita. Crianças, gestantes, idosos e pessoas com histórico de transtornos alimentares precisam de avaliação individual. Reduções prolongadas e sem supervisão podem diminuir fibras e micronutrientes. Monitorar proteínas, ferro, cálcio, vitaminas do complexo B e variedade de fibras é essencial. Profissionais ajustam o plano para preservar a saúde da microbiota e a imunidade. O foco é aliviar sintomas sem sacrificar a qualidade nutricional.</p>
+                </div>
+
+                <!-- Evidências científicas -->
+                <div class="card card-hover">
+                    <h3 class="text-green mb-1">🔬 Evidências científicas em linguagem simples</h3>
+                    <p class="text-small mb-1">Estudos clínicos mostram que a abordagem Low FODMAP reduz sintomas em parcela significativa de pessoas com SII. A melhora costuma incluir menos dor, menos distensão e hábitos intestinais mais previsíveis. A Universidade Monash, referência mundial no tema, padronizou testes e porções, impulsionando a qualidade das evidências. A resposta, porém, é individual e depende da execução correta das três fases. Benefícios sustentáveis exigem a etapa de personalização e reintrodução consciente. O objetivo final é comer bem, com variedade e conforto.</p>
+                    <p class="text-small"><strong>Na nossa prática clínica</strong> percebemos ao longo de quase 10 anos, que a Dieta Low Fodmap também pode ser útil em pacientes com fibromialgia, SIBO, SIFO e intolerâncias alimentares múltiplas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOP 5 PERGUNTAS DO CONSULTÓRIO -->
+        <section class="section fade-in">
+            <h2 class="text-center mb-1">Top 5 Perguntas do Consultório</h2>
+            <p class="text-center text-small bold text-primary mb-1">Colaboração Clínica: Dr. Frederico - Médico Nutrólogo</p>
+            <p class="text-center text-muted mb-2">Essas são as 5 perguntas mais frequentes que ouvimos no consultório quando escolhemos a abordagem low fodmap como tratamento nutricional.</p>
+            <div class="grid grid-2">
+                <div class="card card-hover">
+                    <p class="mb-1"><strong>1. “Vou precisar fazer Low FODMAP para sempre?”</strong></p>
+                    <p class="text-small text-muted">Não, a fase restritiva é temporária e dá lugar à personalização.</p>
+                </div>
+                <div class="card card-hover">
+                    <p class="mb-1"><strong>2. “Perderei nutrientes?”</strong></p>
+                    <p class="text-small text-muted">Não, se a abordagem for guiada e priorizar variedade e fibras adequadas.</p>
+                </div>
+                <div class="card card-hover">
+                    <p class="mb-1"><strong>3. “Posso fazer sozinho?”</strong></p>
+                    <p class="text-small text-muted">A orientação profissional acelera resultados e evita carências.</p>
+                </div>
+                <div class="card card-hover">
+                    <p class="mb-1"><strong>4. “E se não melhorar?”</strong></p>
+                    <p class="text-small text-muted">Reavalie diagnóstico, estresse, sono, trânsito intestinal e porções.</p>
+                </div>
+                <div class="card card-hover" style="grid-column: 1 / -1;">
+                    <p class="mb-1"><strong>5. “E probióticos?”</strong></p>
+                    <p class="text-small text-muted">Podem ajudar em casos selecionados, mas devem ser escolhidos com critério e acompanhamento.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MITOS E FAQ (30 PERGUNTAS) -->
+        <section class="section fade-in">
+            <h2 class="text-center mb-1">Mitos, Verdades e FAQ</h2>
+            <p class="text-center text-muted mb-2">As 30 maiores dúvidas dos pacientes respondidas pela nossa equipe.</p>
+            <div id="faq-container" class="faq-container">
+                <!-- Injetado via JS -->
+            </div>
+        </section>
+
+        <!-- BOTÃO DE EMERGÊNCIA -->
+        <section class="section fade-in mt-2 mb-2">
+            <div class="card emergency-card text-center">
+                <h2>🚨 Quando devo procurar um médico?</h2>
+                <p>A dieta Low FODMAP não é a solução para tudo. Fique atento aos <strong>Sinais de Alarme</strong>:</p>
+                <div class="grid tags-grid mt-1 justify-center">
+                    <span class="tag tag-red">Sangramento nas fezes</span>
+                    <span class="tag tag-red">Perda de peso inexplicada</span>
+                    <span class="tag tag-red">Febre recorrente</span>
+                    <span class="tag tag-red">Dor intensa que acorda à noite</span>
+                    <span class="tag tag-red">Vômitos persistentes</span>
+                    <span class="tag tag-red">Anemia nos exames</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- AVISO IMPORTANTE -->
+        <section class="section fade-in mb-2">
+            <div class="card text-center" style="border: 3px solid #f59e0b;">
+                <h3>⚠️ IMPORTANTE</h3>
+                <p class="mt-1">A estratégia Low FODMAP <strong>NÃO</strong> é uma dieta para emagrecimento.<br>
+                Ela <strong>NÃO</strong> deve ser realizada indefinidamente.<br>
+                Ela <strong>NÃO</strong> elimina todos os alimentos ricos em FODMAP para sempre.</p>
+                <p class="mt-1">O objetivo é identificar gatilhos individuais e ampliar ao máximo a alimentação.<br><strong>Sempre consulte um médico ou nutricionista habilitado.</strong></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ / CRÉDITOS -->
+    <footer class="footer mt-2">
+        <div class="container text-center">
+            <p>&copy; 2024 Todos os direitos reservados.</p>
+            <p class="mt-1">Feito por Marcio José de Souza | Nutricionista</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
